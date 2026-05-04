@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - ZSNHS</title>
+
+    <link rel="stylesheet" href="admin-css/styles.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="preloader">
+      <div class="spinner"></div>
+      <div class="loading-text">ZSNHS...</div>
+    </div>
+
+    <div class="overlay" id="mobile-overlay"></div>
+
+    <div class="dashboard">
+      <div class="sidebar" id="sidebar">
+        <div class="logo">
+                <img src="../img/zsnhs.jpg" class="logo-placeholder hover-zoom">
+                <h1>ZSNHS</h1>
+            </div>
+
+        <div class="nav-menu">
+          <h2>Dashboard</h2>
+
+          <div class="nav-item active" onclick="window.location.href='admin.html'">
+            <i class="fas fa-tachometer-alt"></i> <span>Overview</span>
+          </div>
+
+          <div class="nav-item" onclick="toggleDropdown('academics-dropdown', this)">
+            <div style="display:flex; align-items:center; gap: 15px;">
+                <i class="fas fa-graduation-cap"></i> 
+                <span>Academics</span>
+            </div>
+            <i class="fas fa-chevron-down chevron-icon"></i>
+          </div>
+          <div class="nav-dropdown" id="academics-dropdown">
+             <a href="teachers.html" class="nav-sub-item">Teacher Management</a>
+             <a href="subjects.html" class="nav-sub-item">Subjects</a>
+             <a href="sections.html" class="nav-sub-item">Grade Level & Sections</a>
+             <a href="schedules.html" class="nav-sub-item">Class Schedules</a>
+          </div>
+
+          <div class="nav-item" onclick="window.location.href='guidance.html'">
+            <i class="fas fa-hands-helping"></i> <span>Guidance</span>
+          </div>
+          <div class="nav-item" onclick="window.location.href='students.html'">
+            <i class="fas fa-user-graduate"></i> <span>Students</span>
+          </div>
+          <div class="nav-item" onclick="window.location.href='parent.html'">
+            <i class="fas fa-users"></i> <span>Parents</span>
+          </div>
+          <div class="nav-item" onclick="window.location.href='reports.html'">
+            <i class="fas fa-chart-pie"></i> <span>Reports</span>
+          </div>
+          <div class="nav-item" onclick="window.location.href='settings.html'">
+            <i class="fas fa-cog"></i> <span>Settings</span>
+          </div>
+        </div>
+
+        <div class="logout-container">
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Log out
+            </button>
+        </div>
+      </div>
+
+      <div class="main-content">
+        <div class="floating-circle circle-1"></div>
+        <div class="floating-circle circle-2"></div>
+        <div class="floating-circle circle-3"></div>
+
+        <div class="header">
+          <div style="display: flex; align-items: center; gap: 15px;">
+              <i class="fas fa-bars menu-toggle" id="menu-toggle-btn"></i>
+              <h1>Admin Overview</h1>
+          </div>
+          
+          <div class="user-profile">
+            <div class="notification-icon">
+              <i class="fas fa-bell"></i>
+              <span class="notification-badge">3</span>
+            </div>
+            <div class="avatar-placeholder hover-zoom">A</div>
+            <span>Admin</span>
+          </div>
+        </div>
+<div style="width: 100%;        /* Adjust width */
+  height: 600px;         /* Adjust height */
+  padding: 20px;         /* Inner spacing */
+  margin: 20px auto;     /* Center on page */
+  border-radius: 15px; 
+  box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+  background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                          url('../img/zsnhs.jpg') no-repeat center center; background-size: cover;
+  font-size: 1.5em;      /* Bigger text */
+  display: flex;         /* Added for flexbox layout */
+  flex-direction: column; /* Stack children vertically */
+  justify-content: flex-end; /* Push content to bottom */
+  text-align: center;">
+           <!--<img src="../img/zsnhs.jpg" style="width: 100%; height: auto;">-->
+           <!-- Right: Time + Date (Right Aligned) -->
+                
+
+                        <!-- Time Display -->
+                          <!-- Top row with time aligned right -->
+  <div style="display: flex; justify-content: flex-end;">
+    <div style="color: #fff; text-align: right; font-family: 'Poppins', sans-serif;">
+  <div id="live-time" style="font-size: 32px; font-weight: 700;">--:--: --</div>
+  <div id="live-date" style="font-size: 16px; font-weight: 400; margin-top: 4px;">---- --, ----</div>
+</div>
+  </div>
+
+ <div class="stats-grid" style="margin-top: auto;"> <!-- Added margin-top: auto -->
+          <div class="stat-card">
+            <i class="fas fa-chalkboard-teacher"></i>
+            <h3>Total Teachers</h3>
+            <div class="number" id="dash-teachers"></div>
+          </div>
+          <div class="stat-card">
+            <i class="fas fa-hands-helping"></i>
+            <h3>Guidance Staff</h3>
+            <div class="number" id="dash-guidance"></div>
+          </div>
+          <div class="stat-card">
+            <i class="fas fa-user-graduate"></i>
+            <h3>Total Students</h3>
+            <div class="number" id="dash-students"></div>
+          </div>
+          <div class="stat-card">
+            <i class="fas fa-users"></i>
+            <h3>Parents</h3>
+            <div class="number" id="dash-parents"></div>
+          </div>
+          <div class="stat-card">
+            <i class="fas fa-door-open"></i>
+            <h3>Active Classes</h3>
+            <div class="number" id="dash-classes"></div>
+          </div>
+        </div>
+</div>
+
+        
+        <div class="content-section">
+             <h2 style="margin-bottom:20px; color:var(--primary-color);">Quick Actions</h2>
+             <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                 <button class="btn btn-primary" onclick="window.location.href='teacher.html'">
+                    <i class="fas fa-plus"></i> Add Teacher
+                 </button>
+                 <button class="btn" onclick="window.location.href='students.html'">
+                    <i class="fas fa-eye"></i> View Students
+                 </button>
+                 <button class="btn" onclick="window.location.href='schedules.html'">
+                    <i class="fas fa-calendar-alt"></i> Manage Schedules
+                 </button>
+             </div>
+        </div>
+
+      </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+    
+    <script src="admin-js/admin-config.js"></script>
+    <script src="admin-js/ui.js"></script>
+    <script src="admin-js/admin.js"></script> 
+<script>
+  function updateTime() {
+    const now = new Date();
+
+    // Time
+    let hours = now.getHours();
+    const minutes = now.getMinutes();
+    const seconds = now.getSeconds();
+    const ampm = hours >= 12 ? ' PM' : ' AM';
+    hours = hours % 12 || 12; // convert to 12-hour format
+
+    const timeString =
+      `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')} ${ampm}`;
+    document.getElementById('live-time').textContent = timeString;
+
+    // Date
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    const dateString = now.toLocaleDateString(undefined, options);
+    document.getElementById('live-date').textContent = dateString;
+  }
+
+  setInterval(updateTime, 1000);
+  updateTime(); // Initial call
+</script>
+  </body>
+</html>
